@@ -1,0 +1,10 @@
+const db = require('better-sqlite3')('db/safety.db');
+const top = db.prepare('SELECT name, state, crimes_per_100k, composite_score, data_year FROM district_safety ORDER BY composite_score DESC LIMIT 8').all();
+console.log('TOP SAFEST (real NCRB 2011 data):');
+top.forEach(r => console.log('  ' + r.name + ', ' + r.state + ': score=' + r.composite_score + ' crimes/100k=' + r.crimes_per_100k));
+const bottom = db.prepare('SELECT name, state, crimes_per_100k, composite_score FROM district_safety ORDER BY composite_score ASC LIMIT 5').all();
+console.log('\nMOST RISKY:');
+bottom.forEach(r => console.log('  ' + r.name + ', ' + r.state + ': score=' + r.composite_score + ' crimes/100k=' + r.crimes_per_100k));
+const total = db.prepare('SELECT COUNT(*) as n FROM district_safety').get();
+console.log('\nTotal districts: ' + total.n);
+db.close();
