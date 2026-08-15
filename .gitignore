@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Environment and Secrets
+.env
+.env.local
+.env.*.local
+*.env
+
+# Build outputs and Caches
+dist/
+build/
+.cache/
+.vite/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Database temporary files
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Large uncompressed raw assets (simplified 2MB version is kept)
+frontend/public/india_districts.geojson
+
+# Operating System & Editor Files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
